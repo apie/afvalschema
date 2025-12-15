@@ -62,7 +62,7 @@ def lees_schema(schema):
         for waste_type, d in schema.items()
     ]
 
-def schrijf_ical(afvalkal):
+def gen_ical(afvalkal):
     cal = Calendar()
     cal.add("prodid", f"-//Afvalkalender//")
     cal.add("version", "2.0")
@@ -80,7 +80,9 @@ def schrijf_ical(afvalkal):
             event.add("exdate", exdate)
         event.add("dtstamp", now)
         cal.add_component(event)
+    return cal
 
+def schrijf_ical(cal):
     with open(
         path.join(path.dirname(path.realpath(argv[0])), "afvalkalender.ics"), "wb"
     ) as f:
@@ -88,5 +90,6 @@ def schrijf_ical(afvalkal):
 
 if __name__ == "__main__":
     parsed_schema = lees_schema(schema)
-    schrijf_ical(parsed_schema)
+    cal = gen_ical(parsed_schema)
+    schrijf_ical(cal)
 
