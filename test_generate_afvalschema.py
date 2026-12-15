@@ -3,6 +3,7 @@
 # requires-python = ">=3.8"
 # dependencies = [
 #     "recurring-ical-events>=3.8.0",
+#     "pytz",
 # ]
 # ///
 import unittest
