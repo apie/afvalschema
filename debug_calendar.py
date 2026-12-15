@@ -26,6 +26,6 @@ for event in sorted(events, key=lambda e: e["DTSTART"].dt):
     start = event["DTSTART"].dt
     summary = event["SUMMARY"]
     if start.month != last_month:
-        print("-")
-    print(f"{start}: {summary}")
+        print("-", start.strftime('%B'), "-")
+    print(f"{start} ({start.strftime('%A'):>9}): {summary}")
     last_month = start.month
