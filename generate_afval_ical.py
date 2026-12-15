@@ -1,11 +1,18 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.8"
+# dependencies = [
+#     "icalendar",
+#     "pytz",
+# ]
+# ///
 # Genereer ICAL met afvalophaaldagen, gebaseerd op een schema in settings.py
 # By Apie 2023-12-17
 # MIT license
 
 import re
 from icalendar import Event, Calendar
-from datetime import timedelta, datetime
+from datetime import datetime
 from os import path
 from sys import argv
 import pytz
